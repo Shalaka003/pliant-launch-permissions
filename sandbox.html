@@ -4,13 +4,13 @@
 @media(max-width:680px){main{padding:16px}.grid{grid-template-columns:1fr}article{padding:16px}button{padding:11px}header{align-items:flex-start}h1{margin-top:22px}.lead{font-size:16px}}
 @page{size:letter;margin:.58in}
 @media print{details{display:none}body{background:white;font-size:11.5pt;line-height:1.42}main{padding:0}nav,#lab{display:none}#memo[hidden],#memo{display:block!important}h1{font-size:32pt;margin-top:26px}.lead{font-size:13pt}#memo h2{font-size:14pt;margin:18px 0 5px}#memo p{margin:4px 0 15px}header,footer{font-size:10pt}footer{margin-top:25px}small{font-size:9pt}}
-.parameter{justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:6px;margin:8px 0}.parameter input{width:98px;height:32px;border:1px solid #8695a4;border-radius:5px;font:inherit;text-align:right;padding-right:5px}@media print{.onlyweb{display:none}} @media screen{body{--a:#142442;background:#f6f8fb}h1{font:650 clamp(30px,4vw,44px)/1.1 system-ui}article{box-shadow:0 6px 24px #1020430a}button{border-radius:8px}}</style>
+.parameter{justify-content:space-between;border-bottom:1px solid #ddd;padding-bottom:6px;margin:8px 0}.parameter input{width:98px;height:32px;border:1px solid #8695a4;border-radius:5px;font:inherit;text-align:right;padding-right:5px}@media print{.onlyweb{display:none}} @media screen{body{--a:#142442;background:#f6f8fb}h1{font:650 clamp(30px,4vw,44px)/1.1 system-ui}article{box-shadow:0 6px 24px #1020430a}button{border-radius:8px}}@media screen{body{--a:#125374}small{text-transform:none;letter-spacing:.02em}button,input,select{accent-color:var(--a)}:focus-visible{outline:3px solid #347dc7;outline-offset:3px}}</style>
 <main><header><div><a href="index.html">← Partner rollout</a></div><nav><a href="#demo">Try it</a><a href="#brief">Pilot brief</a></nav></header>
 <h1>Can a partner launch with training still open?</h1><p class=lead>A distribution partner wants to announce a rollout. Separate approved pilot users from unresolved onboarding and training dependencies.</p>
 <div id=lab></div>
 <section id=memo hidden><small>Independent proposal &nbsp; / &nbsp; simulated case</small>
 <h2>Where I’d start</h2><p>I’d maintain one approved roster with Onboarding and compare it to training attendance by account ID. Marketing gets an audience count only after sign-off. An unresolved review goes to its owner without disclosing the reason to unrelated parties.</p>
-<h2>The decision</h2><table style="width:100%;font-size:0.88em;border-collapse:collapse;text-align:left;margin:10px 0"><tr><th>Illustrative inputs</th><th>Training gap</th><th>Ready group</th><th>Review open</th></tr><tr style="border-top:1px solid #ccc"><td>Pilot accounts</td><td>50</td><td>50</td><td>50</td></tr><tr style="border-top:1px solid #ccc"><td>Approved accounts</td><td>40</td><td>40</td><td>40</td></tr><tr style="border-top:1px solid #ccc"><td>Trained approved accounts</td><td>36</td><td>40</td><td>40</td></tr><tr style="border-top:1px solid #ccc"><td>Unresolved launch blockers</td><td>0</td><td>0</td><td>1</td></tr></table><p>In the “Training gap” scenario, the model shows 4 approved accounts awaiting training. Hold the pilot.  The “Ready group” case yields 0 approved accounts awaiting training. Pilot approved accounts only.</p>
+<h2>The decision</h2><table style="width:100%;font-size:0.88em;border-collapse:collapse;text-align:left;margin:10px 0"><tr><th>Illustrative inputs</th><th>Training gap</th><th>Ready group</th><th>Review open</th></tr><tr style="border-top:1px solid #ccc"><td>Pilot accounts</td><td>50</td><td>50</td><td>50</td></tr><tr style="border-top:1px solid #ccc"><td>Approved accounts</td><td>40</td><td>40</td><td>40</td></tr><tr style="border-top:1px solid #ccc"><td>Trained approved accounts</td><td>36</td><td>40</td><td>40</td></tr><tr style="border-top:1px solid #ccc"><td>Unresolved launch blockers</td><td>0</td><td>0</td><td>1</td></tr></table><p>In the “Training gap” scenario, the model shows 4 approved accounts awaiting training. Hold the pilot.  The “Ready group” case yields 0 approved accounts awaiting training. Review approved accounts for sign-off.</p>
 <h2>How I’d test it</h2><p>Rehearse with one partner for two weeks. Measure first successful setup per approved account within seven days and time to resolve training gaps. Stop immediately on an out-of-scope invite, suspend the list and verify the next export against approvals.</p>
 
 <a href="https://www.getpliant.com/en-us/products/implementation-enablement-services">Context ↗</a> <details><summary>Reproduce in SQLite</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">-- SQLite · synthetic scenarios, one row per case
@@ -20,7 +20,7 @@ WITH inputs(scenario,a,b,c,d) AS (VALUES
 (&#x27;Ready group&#x27;,50,40,40,0),
 (&#x27;Review open&#x27;,50,40,40,1)),
 results AS (SELECT *, b-c AS v FROM inputs)
-SELECT scenario,round(v,2) AS metric, CASE WHEN v==0 and d==0 and b&gt;0 THEN &#x27;Pilot approved accounts only&#x27; ELSE &#x27;Hold the pilot&#x27; END AS decision FROM results;</pre></details></section>
+SELECT scenario,round(v,2) AS metric, CASE WHEN v==0 and d==0 and b&gt;0 THEN &#x27;Review approved accounts for sign-off&#x27; ELSE &#x27;Hold the pilot&#x27; END AS decision FROM results;</pre></details></section>
 <footer><a href="index.html">← Feature preview</a>Independent concept · Simulated data</footer></main>
 <script>
 const lab=document.querySelector('#lab'),memo=document.querySelector('#memo');
@@ -30,24 +30,45 @@ function check(id,s){return '<label><input type=checkbox id="'+id+'" '+(state[id
 function select(id,a){return '<select id="'+id+'">'+a.map(v=>'<option '+(state[id]==v?'selected':'')+'>'+v+'</option>').join('')+'</select>'}
 function bar(s,n,max,c='var(--a)'){return s+'<div class="bar"><i style="background:'+c+';width:'+Math.min(100,n/max*100)+'%"></i></div>'}
 function panel(title,content,metric,detail,decision,reason,cta,note,key='done'){
+if(editing){
+ const target=lab.querySelectorAll('article')[1];
+ target.querySelector('small').textContent=metric;
+ target.querySelector('p').innerHTML=detail;
+ target.querySelector('h2').textContent=decision;
+ target.querySelectorAll('p')[1].textContent=reason;
+ const noteEl=target.querySelector('aside');
+ if(noteEl){const button=document.createElement('button');button.id='next';button.dataset.key=key;button.textContent=cta;noteEl.replaceWith(button)}
+ return
+}
 lab.innerHTML='<div class="grid"><article><small>'+title+'</small>'+content+'</article><article aria-live="polite"><small>'+metric+'</small><p>'+detail+'</p><h2>'+decision+'</h2><p>'+reason+'</p>'+(state.done?'<aside tabindex="-1">'+note+'</aside>':'<button id="next" data-key="'+key+'">'+cta+'</button>')+' <button id="reset">Replay</button></article></div>'}
 function draw(){
 let rows=[["Training gap", "50", "40", "36", "0"], ["Ready group", "50", "40", "40", "0"], ["Review open", "50", "40", "40", "1"]], labels=["Pilot accounts", "Approved accounts", "Trained approved accounts", "Unresolved launch blockers"];
  let nums=rows[choice].slice(1).map((x,i)=>Number(state['v'+i]??x)),[a,b,c,d]=nums;
  let valid=nums.every((x,i)=>Number.isSafeInteger(x)&&x>=0&&x<=1000000&&state['v'+i]!=='')&&a>0&&!(b>a||c>b);
  let v=b-c,ok=v==0 && d==0 && b>0;
- panel('Scenario inputs',tabs(rows.map(r=>r[0]))+labels.map((s,i)=>'<label class="parameter">'+'abcd'[i]+' · '+s+'<input aria-label="'+s+'" type=number id="v'+i+'" min="0" max="1000000" value="'+(state['v'+i]??nums[i])+'"></label>').join('')+'<small>Change a value and press Tab</small>',
+ panel('Scenario inputs',tabs(rows.map(r=>r[0]))+labels.map((s,i)=>'<label class="parameter">'+s+'<input aria-label="'+s+'" type=number id="v'+i+'" min="0" max="1000000" value="'+(state['v'+i]??nums[i])+'"></label>').join('')+'<small>Results update as you type</small>',
  valid?'Estimated result':'Check inputs', valid?'<b style="font-size:26px">'+Number(v.toFixed(2))+'</b> approved accounts awaiting training':'Use whole counts. The first input must be positive and all counts must reconcile.',
- valid?(ok?'Pilot approved accounts only':'Hold the pilot'):'Decision paused',valid?('Calculation · '+'b-c'+'<br>Proceed when '+ 'result = 0 and d = 0 and b > 0'):'Replay to restore the example.',
+ valid?(ok?'Review approved accounts for sign-off':'Hold the pilot'):'Decision paused',valid?'Subtract trained accounts from approvals. Require at least one approval, full training and zero blockers before reviewing the partner list.':'Replay to restore the example.',
  'Show pilot plan','Rehearse with one partner for two weeks. Measure first successful setup per approved account within seven days and time to resolve training gaps. Stop immediately on an out-of-scope invite, suspend the list and verify the next export against approvals.')
 
 }
 function reset(){state={access:true,current:true,fresh:true,schema:true,slots:true};choice=0;draw()}
 lab.onclick=e=>{let t=e.target;if(t.tagName!='BUTTON')return;
 if(t.id==='reset'){reset();lab.querySelector('button').focus();return}
-if(t.dataset.i!=null){state={};choice=+t.dataset.i;state.done=state.lookup=state.resolve=false;draw();lab.querySelectorAll('button')[choice].focus();return}
+if(t.dataset.i!=null){state={access:state.access,current:state.current,slots:state.slots};choice=+t.dataset.i;state.done=state.lookup=state.resolve=false;draw();lab.querySelectorAll('button')[choice].focus();return}
 state[t.dataset.key]=true;draw();lab.querySelector('aside,#next').focus()}
-lab.onchange=e=>{let t=e.target;state[t.id]=t.type==='checkbox'?t.checked:t.value;state.done=false;draw();if(t.type!=="number")document.getElementById(t.id).focus()}
+let editing=false;
+lab.oninput=e=>{
+ const t=e.target;if(t.type!=='number')return;
+ state[t.id]=t.value;state.done=false;
+ editing=true;try{draw()}finally{editing=false}
+};
+lab.onchange=e=>{let t=e.target;if(t.type==='number')return;state[t.id]=t.type==='checkbox'?t.checked:t.value;state.done=false;draw();if(t.type!=="number")document.getElementById(t.id).focus()}
 function page(){let brief=location.hash==='#brief';lab.hidden=brief;memo.hidden=!brief;document.querySelectorAll('nav a').forEach((a,i)=>a.classList.toggle('on',!!i===brief))}
-onhashchange=page;reset();page()
+onhashchange=page;reset();page();
+const from=Number(new URLSearchParams(location.search).get('case')??-1);
+if(Number.isInteger(from)&&from>=0){
+ choice=[0,1,2][from]??0;
+ draw();
+}
 </script></html>

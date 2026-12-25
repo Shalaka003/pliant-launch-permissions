@@ -1,36 +1,31 @@
-# Partner rollout · Pliant
+# Pliant · Can all 40 approved accounts go live?
 
-**Launch with the partners who are ready.** Enablement leads can compare approved accounts with training completion before giving a rollout date to the partner.
+**Partnerships Enablement Manager**
 
-[Open the interactive concept](https://shalaka003.github.io/pliant-launch-permissions/) · [One-page proposal](brief.pdf) · [Product reference](https://www.getpliant.com/en-us/products/implementation-enablement-services)
+At the first review, 40 of 50 accounts had approval. Only 36 of those had finished training.
 
-![Interactive preview of Partner rollout](preview.png)
+[Open the demo](https://shalaka003.github.io/pliant-launch-permissions/) · [One-page brief](brief.pdf) · [Product context](https://www.getpliant.com/en-us/products/implementation-enablement-services)
 
-## Try both paths
+![Partner launch roster](preview.png)
 
-Start in **Partner hub · 40 approved**. These examples use simulated records.
+## Try each scenario
 
-| Choose | Expected behavior |
-| --- | --- |
-| Find missing training | Four approved accounts still need training. Hold the group announcement and assign the missing sessions. |
-| Preview pilot group | All 40 approved accounts completed training. Limit the pilot to the verified list and reconfirm permissions. |
+- **Training gap** • Hold the group invite. Onboarding follows up with the four missing trainees. Marketing excludes the ten unapproved accounts.
+- **Trained** • Review the 40-account pilot. Recheck permissions and get partner sign-off on the exact audience before inviting anyone.
+- **Review open** • Hold for the owner. Training is complete. The owner must resolve the remaining blocker before launch.
 
-Open **Explore the model** to inspect the underlying scenarios. You can change inputs and replay the decision without affecting a real account.
+## The Ask
 
-## Design rationale
+Approve a two-week readiness rehearsal with one distribution partner. Partner Operations would lead validation. Build approval stays separate.
 
-I’d maintain one approved roster with Onboarding and compare it to training attendance by account ID. Marketing gets an audience count only after sign-off. An unresolved review goes to its owner without disclosing the reason to unrelated parties.
+Training is a launch prerequisite. Track successful setup and support escalations after enablement to measure actual adoption.
 
-## Pilot and rollback
+Match training and approvals by account ID. Onboarding owns gaps. Marketing receives the verified audience only after partner sign-off.
 
-**Primary measure** · Support escalations per enabled account
+**Go / no-go** Require all 40 approved accounts trained, zero open blockers and a signed audience list. Stop on any out-of-scope invitation and reconcile the export.
 
-Rehearse with one partner for two weeks. Measure first successful setup per approved account within seven days and time to resolve training gaps. Stop immediately on an out-of-scope invite, suspend the list and verify the next export against approvals.
+**Outcome** First setup within seven days per approved account
 
-## Run locally
+At Women in AI Club, I coordinated handoffs for about 15 partners and escalated stalled milestones.
 
-Download the repository and open `index.html` in a browser. The preview and `sandbox.html` work without dependencies, accounts, API keys or a build step. Open the proposal from the preview to inspect the experiment design. Reload to reset local state.
-
-## Scope
-
-Independent product exploration by [Shalaka Deshpande](https://github.com/Shalaka003). The examples illustrate a hypothesis. They do not report company performance or imply an affiliation with Pliant. No production connections, transactions or live writes.
+Independent proposal by [Shalaka Deshpande](https://www.linkedin.com/in/shalaka3/). All examples and thresholds are illustrative. Open index.html locally. The [sandbox](sandbox.html) uses simulated inputs only.
