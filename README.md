@@ -1,31 +1,19 @@
-# Pliant · Can all 40 approved accounts go live?
+# Pliant — Who can receive the launch invitation?
 
-**Partnerships Enablement Manager**
+Work sample for **Partnerships Enablement Manager** by [Shalaka Deshpande](https://www.linkedin.com/in/shalaka3/)
 
-At the first review, 40 of 50 accounts had approval. Only 36 of those had finished training.
+A partner nominated 50 accounts. Of the 40 approved accounts, only 36 finished training. The team needs a verified invitation list.
 
-[Open the demo](https://shalaka003.github.io/pliant-launch-permissions/) · [One-page brief](brief.pdf) · [Product context](https://www.getpliant.com/en-us/products/implementation-enablement-services)
+[Open the demo](https://shalaka003.github.io/pliant-launch-permissions/)  •  [Read the brief](brief.pdf)  •  [Try the sandbox](https://shalaka003.github.io/pliant-launch-permissions/sandbox.html)  •  [Product context](https://www.getpliant.com/en-us/products/implementation-enablement-services)
 
-![Partner launch roster](preview.png)
+## Try it
 
-## Try each scenario
+Choose **Trained**, then **Review open**. Full attendance still leaves a blocker. Check how the recommendation changes when the roster changes.
 
-- **Training gap** • Hold the group invite. Onboarding follows up with the four missing trainees. Marketing excludes the ten unapproved accounts.
-- **Trained** • Review the 40-account pilot. Recheck permissions and get partner sign-off on the exact audience before inviting anyone.
-- **Review open** • Hold for the owner. Training is complete. The owner must resolve the remaining blocker before launch.
+## Decision rule
 
-## The Ask
+Rehearse for two weeks. Require all 40 approved accounts trained, zero open blockers and partner sign-off. After launch, track first setup within seven days per approved account.
 
-Approve a two-week readiness rehearsal with one distribution partner. Partner Operations would lead validation. Build approval stays separate.
+---
 
-Training is a launch prerequisite. Track successful setup and support escalations after enablement to measure actual adoption.
-
-Match training and approvals by account ID. Onboarding owns gaps. Marketing receives the verified audience only after partner sign-off.
-
-**Go / no-go** Require all 40 approved accounts trained, zero open blockers and a signed audience list. Stop on any out-of-scope invitation and reconcile the export.
-
-**Outcome** First setup within seven days per approved account
-
-At Women in AI Club, I coordinated handoffs for about 15 partners and escalated stalled milestones.
-
-Independent proposal by [Shalaka Deshpande](https://www.linkedin.com/in/shalaka3/). All examples and thresholds are illustrative. Open index.html locally. The [sandbox](sandbox.html) uses simulated inputs only.
+Independent proposal with simulated examples. To run locally, open `index.html` in a browser.
